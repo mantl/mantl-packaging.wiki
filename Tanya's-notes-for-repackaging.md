@@ -498,7 +498,7 @@ so it's getting mentioned here
 - Dependencies
     - mantl-common
 
-`mantl-docker`
+- docker: **mantl-docker**
 Container manager and scheduler.
 - Dependencies
     - lvm
