@@ -88,17 +88,7 @@ func main () {
   - PR#36
 - logrotate: *this one should be split up and managed by each package that needs it*
 - consul-template: *this is in the same boat as mantl-consul*
-- docker: **mantl-docker**
-  - Notes
-    - needs logrotate config from ansible role
-    - there's a bunch of stuff here for LVM.
-      - We could create separate package for it **mantl-docker-lvm**
-      - Or, we could include it in **mantl-lvm**
-  - same goes for the collectd docker plugin
-  - System Dependencies
-    - docker
-    - docker-selinux
-    - mantl-common
+
 - logstash: **mantl-logstash**
 - nginx: **mantl-nginx**
   - System dependencies
@@ -117,7 +107,7 @@ func main () {
 - vault: **mantl-vault**
 
 *Roles for edges*
-- traefik: **mantl-traefik**
+- traefik: **mantl-edge**
   - Notes
     - This will install the traefik binary, and configure the certs, but that depends on how we bootstrap the cluster
 
@@ -130,14 +120,14 @@ resolv_conf:
 ```
 
 ### Addon packages
-- calico + etcd ansible roles -> **mantl-addon-calico**
+- calico + etcd ansible roles -> **mantl-calico**
 - mesos ansible role with leader/follower configs -> **mantl-mesos-{common?, leader, follower}**
   - common package installs and configures zookeeper?
   - follower package configures node to pull from vault
 - marathon ansible role -> **mantl-marathon** package that depends upon **mantl-mesos**
 - marathon ansible role -> **mantl-chronos** package that depends upon **mantl-mesos**
 - mantlui -> **mantl-ui**
-- lvm: **mantl-addon-lvm**
+- lvm: **mantl-lvm**
   - System Dependencies
     - mantl-common
     - device-mapper-libs
@@ -149,3 +139,14 @@ resolv_conf:
     - create volume group, based on ansib
     - enable lvmetad service -> `systemctl enable lvm2-lvmetad 2>/dev/null && systemctl restart lvm2-lvmetad`
   - Ansible main tasks: set group name to blank if physical device is blank
+- docker: **mantl-docker**
+  - Notes
+    - needs logrotate config from ansible role
+    - there's a bunch of stuff here for LVM.
+      - We could create separate package for it **mantl-docker-lvm**
+      - Or, we could include it in **mantl-lvm**
+  - same goes for the collectd docker plugin
+  - System Dependencies
+    - docker
+    - docker-selinux
+    - mantl-common
