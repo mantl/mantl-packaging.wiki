@@ -1,5 +1,8 @@
 # Packaging Roadmap for Mantl
-#### Rationale
+
+This roadmap is not finalized, and is definitely up for discussion!
+
+### Rationale
 To improve mantl's deployment speed, we are going to replace some
 ansible role logic with packages. These packages will be defined by a hammer spec,
 and uploaded to bintray. Anything that is as simple as 'copy this file here'
