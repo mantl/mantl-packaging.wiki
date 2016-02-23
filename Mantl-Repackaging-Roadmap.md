@@ -78,27 +78,11 @@ func main () {
   }
 }
 ```
-  - Ansible users tasks
-    - configure members of wheel group for passwordless sudo -> `sed 's/^%wheel/%wheel ALL=(ALL) NOPASSWD: ALL/' /etc/sudoers`
-    - create enabled os users, based on `users` ansible var ([docs](http://mantl.readthedocs.org/en/latest/getting_started/ssh_users.html))
-    - set ssh key for `users`
-    - delete disabled `users`
+  - Ansible users tasks should be managed via API or Ansible
   - Ansible ssl tasks
     - copy local path ssl/cacert.pem to remote server /etc/pki/ca-trust/source/anchors/cacert.pem; chown to root
     - notify handler update-ca-trust -> `update-ca-trust`
 
-- lvm: **mantl-lvm**
-  - System Dependencies
-    - mantl-common
-    - device-mapper-libs
-    - lvm2
-  - Ansible facts
-    - defaults: lvm_volume_group_name=mantl, lvm_physical_device= different things depending upon provider
-    - volume groups list -> `vgscan`
-  - Ansible volume tasks when volume has not been created
-    - create volume group, based on ansib
-    - enable lvmetad service -> `systemctl enable lvm2-lvmetad 2>/dev/null && systemctl restart lvm2-lvmetad`
-  - Ansible main tasks: set group name to blank if physical device is blank
 
 - collectd: **mantl-collectd**
   - PR#36
@@ -153,3 +137,15 @@ resolv_conf:
 - marathon ansible role -> **mantl-marathon** package that depends upon **mantl-mesos**
 - marathon ansible role -> **mantl-chronos** package that depends upon **mantl-mesos**
 - mantlui -> **mantl-ui**
+- lvm: **mantl-addon-lvm**
+  - System Dependencies
+    - mantl-common
+    - device-mapper-libs
+    - lvm2
+  - Ansible facts
+    - defaults: lvm_volume_group_name=mantl, lvm_physical_device= different things depending upon provider
+    - volume groups list -> `vgscan`
+  - Ansible volume tasks when volume has not been created
+    - create volume group, based on ansib
+    - enable lvmetad service -> `systemctl enable lvm2-lvmetad 2>/dev/null && systemctl restart lvm2-lvmetad`
+  - Ansible main tasks: set group name to blank if physical device is blank
