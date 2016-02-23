@@ -135,11 +135,13 @@ func main () {
   - Notes
     - This will install the traefik binary, and configure the certs, but that depends on how we bootstrap the cluster
 
-### cloud_init user_data. 
+### cloud_init user_data.
+```yaml
 timezone: Etc/UTC
 resolv_conf: 
   search_domains: 
     - .node.consul
+```
 
 ### Addon packages
 - calico + etcd ansible roles -> **mantl-addon-calico**
