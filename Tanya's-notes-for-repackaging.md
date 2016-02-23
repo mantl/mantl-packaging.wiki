@@ -492,7 +492,7 @@ roles/lvm/tasks/volume.yml
         microservices-infrastructure/roles/collectd/templates/collectd.conf.j2
         //
 
-`mantl-consul`
+- consul: **mantl-consul**
 This package is important during the bootstrapping process,
 so it's getting mentioned here
 - Dependencies
