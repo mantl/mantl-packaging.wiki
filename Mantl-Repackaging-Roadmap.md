@@ -151,3 +151,4 @@ resolv_conf:
     - mantl-common
 - collectd: **mantl-collectd**
   - PR#36
+- kubernetes roles
