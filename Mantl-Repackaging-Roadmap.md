@@ -128,7 +128,6 @@ func main () {
 
 *Roles for controls*
 - vault: **mantl-vault**
-  - Question: could this be in **mantl-common**?
 
 *Roles for edges*
 - traefik: **mantl-traefik**
