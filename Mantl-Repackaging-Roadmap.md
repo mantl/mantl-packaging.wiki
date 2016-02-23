@@ -84,8 +84,7 @@ func main () {
     - notify handler update-ca-trust -> `update-ca-trust`
 
 
-- collectd: **mantl-collectd**
-  - PR#36
+
 - logrotate: *this one should be split up and managed by each package that needs it*
 - consul-template: *this is in the same boat as mantl-consul*
 
@@ -150,3 +149,5 @@ resolv_conf:
     - docker
     - docker-selinux
     - mantl-common
+- collectd: **mantl-collectd**
+  - PR#36
