@@ -41,9 +41,9 @@ the distributive-{component} packages.
   - Ansible defaults: selinux with permissive policy and central configuration
   - Ansible handlers: update-ca-trust -> run `update-ca-trust` cmd in package script when needed
   - Ansible main tasks
-    - set timezone to UTC -> `ln -sf /etc/localtime /usr/share/zoneinfo/Etc/UTC`
+    - set timezone to UTC -> `user_data: timezone: Etc/UTC`
     - create `/etc/mantl` to hold metadata for state of cluster pre-consul boot
-    - j2 template for `/etc/hosts` -> consul template for `/etc/hosts`
+    - j2 template for `/etc/hosts` -> `user_data: resolv_conf: search_domains: [.node.consul]
     - install distributive from ciscocloud's bintray -> separate package (**mantl-distributive**)?
     - disable requiretty in sudoers -> sed 's/^.+requiretty$/# Defaults requiretty/' /etc/sudoers #but only last entry
     - set selinux policy based on ansible defaults 
@@ -135,7 +135,13 @@ func main () {
   - Notes
     - This will install the traefik binary, and configure the certs, but that depends on how we bootstrap the cluster
 
-*Addon packages:
+### cloud_init user_data. 
+timezone: Etc/UTC
+resolv_conf: 
+  search_domains: 
+    - .node.consul
+
+### Addon packages
 - calico + etcd ansible roles -> **mantl-addon-calico**
 - mesos ansible role with leader/follower configs -> **mantl-mesos-{common?, leader, follower}**
   - common package installs and configures zookeeper?
