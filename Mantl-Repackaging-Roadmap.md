@@ -46,7 +46,7 @@ the distributive-{component} packages.
   - Ansible main tasks
     - set timezone to UTC -> `user_data: timezone: Etc/UTC`
     - create `/etc/mantl` to hold metadata for state of cluster pre-consul boot
-    - j2 template for `/etc/hosts` -> `user_data: resolv_conf: search_domains: [.node.consul]
+    - j2 template for `/etc/hosts` -> `user_data: resolv_conf: search_domains: [.node.consul]`
     - install distributive from ciscocloud's bintray -> separate package (**mantl-distributive**)?
     - disable requiretty in sudoers -> sed 's/^.+requiretty$/# Defaults requiretty/' /etc/sudoers #but only last entry
     - set selinux policy based on ansible defaults 
