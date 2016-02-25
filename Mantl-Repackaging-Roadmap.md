@@ -31,90 +31,41 @@ Another assumption here is that each of these packages are going to have
 distributive check files associated with them. As of right now, those are in
 the distributive-{component} packages.
 
+*Status of ansible roles to be converted*
 *Roles for all hosts*
-- common: **mantl-common**
-  - System Dependencies
-    - python-pip
-    - httpd-tools
-    - nc
-    - openssh
-    - policycoreutils-python
-    - epel-release
-    - unzip
-  - Ansible defaults: selinux with permissive policy and central configuration
-  - Ansible handlers: update-ca-trust -> run `update-ca-trust` cmd in package script when needed
-  - Ansible main tasks
-    - set timezone to UTC -> `user_data: timezone: Etc/UTC`
-    - create `/etc/mantl` to hold metadata for state of cluster pre-consul boot
-    - j2 template for `/etc/hosts` -> `user_data: resolv_conf: search_domains: [.node.consul]`
-    - install distributive from ciscocloud's bintray -> separate package (**mantl-distributive**)?
-    - disable requiretty in sudoers -> sed 's/^.+requiretty$/# Defaults requiretty/' /etc/sudoers #but only last entry
-    - set selinux policy based on ansible defaults 
-    - disable firewalld -> here is a partial go implementation:
-```
-package main
-import (
-  "fmt"
-  "log"
-  "os/exec"
-)
+- common: [**mantl-common**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-common)
+- lvm: [**mantl-lvm**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-lvm)
+- collectd: [**mantl-collectd**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-collectd) *PR #36*
+- logrotate: *This one should be split up and managed by each
+              package*
+- docker: [**mantl-docker**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-docker)
+- logstash: [**mantl-logstash**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-logstash)
+- nginx: [**mantl-nginx**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-nginx)
+- consul: [**mantl-consul**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-consul): Question:
+          could this be in **mantl-common**?
+- consul-template: *this may be combined with mantl-consul*
+- dnsmasq: [**mantl-dnsmasq**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-dnsmasq) *already merged with asteris-lc/mantl-packaging/mantl/mantl-dns*
+- etcd: [**mantl-etcd**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-etcd)
 
-func main () {
-  // disable firewalld
-  out, err := exec.Command("systemctl disable firewalld").Output()
-  if err != nil{
-    log.Fatal(err)
-  }
-
-  // check state of firewalld
-  out, err := exec.Command("firewalld-cmd --state").Output()
-  if err != nil{
-    log.Fatal(err)
-  }
-  // if the state is NOT not running, disable has failed
-  if out != not running{
-    log.Fatal(err)
-    fmt.println ("Firewalld is not disabled.")
-  }
-}
-```
-  - Ansible users tasks should be managed via API or Ansible
-  - Ansible ssl tasks
-    - copy local path ssl/cacert.pem to remote server /etc/pki/ca-trust/source/anchors/cacert.pem; chown to root
-    - notify handler update-ca-trust -> `update-ca-trust`
-
-
-
-- logrotate: *this one should be split up and managed by each package that needs it*
-- consul-template: *this is in the same boat as mantl-consul*
-
-- logstash: **mantl-logstash**
-- nginx: **mantl-nginx**
-  - System dependencies
-    - nginx
-    - mantl-common
-  - Ansible main tasks
-    - make tls directory -> `mkdir -p /etc/nginx/ssl && chmod 0700 /etc/nginx/ssl`
-    - deploy tls files
-    - encrypt admin password -> look at mantl PR#1058 for adding passwd to consul
-- consul: **mantl-consul**
-  - Question: could this be in **mantl-common**?
-- dnsmasq: **mantl-dnsmasq**
-  - PR#26
+*Roles for workers*
+- mesos: *Secrets should be managed by vault before this is a package*
 
 *Roles for controls*
-- vault: **mantl-vault**
+- vault: [**mantl-vault**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-vault)
+- zookeeper: [**mantl-zookeeper**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-zookeeper)
+- mesos: [**mantl-mesos**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-mesos)
+- marathon: [**mantl-marathon**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-marathon)
+- chronos: [**mantl-chronos**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-chronos)
+- mantlui: [**mantl-mantlui**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-mantlui)
 
 *Roles for edges*
-- traefik: **mantl-edge**
-  - Notes
-    - This will install the traefik binary, and configure the certs, but that depends on how we bootstrap the cluster
+- traefik: [**mantl-traefik**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-traefik) *This role should be installed with yum in common and cloud_init. See https://github.com/CiscoCloud/mantl/issues/933*
 
 ### cloud_init user_data.
 ```yaml
 timezone: Etc/UTC
-resolv_conf: 
-  search_domains: 
+resolv_conf:
+  search_domains:
     - .node.consul
 ```
 
