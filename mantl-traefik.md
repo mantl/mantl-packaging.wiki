@@ -1,3 +1,7 @@
+mantl-packaging/packages/traefik: add ansible role to previously built rpm
+
+
+
 traefik: 2 versions to be consolidated and in progress
 
 - traefik: **mantl-edge**
@@ -14,8 +18,14 @@ traefik: 2 versions to be consolidated and in progress
   - Dependencies
     - mantl-consul
 
+  - > solutions: traefik is directly installed from github/traefik, already in
+
    traefik/defaults/main.yml
     // defines traefik variables
+        // traefik_package: asteris internal package
+        // traefik_marathon_endpoint: consul dns domain
+        // traefik_marathon_domain: marathon.localhost
+      - > file should be copied to traefik package with traefik_package removed
 
    traefik/files/traefik-consul.json
     // json config
@@ -50,14 +60,14 @@ traefik: 2 versions to be consolidated and in progress
           // permission 0644
           // restart traefik
         solutions:
-        -> `-src: traefik.toml to dest: /etc/traefik/`
+√        -> `-src: traefik.toml to dest: /etc/traefik/`
 
       // generate traefik consul service
         // sudo copy traefik-consul.json to /etc/consul/traefik.json
         // reload consul
         solutions:
-        -> `src: traefik-consul.json  dest: /etc/consul/traefik.json`
-        -> `systemctl reload consul`
+√        -> `src: traefik-consul.json  dest: /etc/consul/traefik.json`
+         -> `systemctl reload consul`
 
       roles/traefik/templates
       // traefik.toml.j2

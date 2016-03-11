@@ -4,13 +4,11 @@ This roadmap is not finalized, and is definitely up for discussion!
 
 ### Rationale
 To improve mantl's deployment speed, we are going to replace some
-ansible role logic with packages. These packages will be defined by a hammer spec,
-and uploaded to bintray. Anything that is as simple as 'copy this file here'
-or 'run this command' can be ported to these packages. Then, the ansible roles can
-be updated to simple package install commands
+ansible role logic with packages. The format and design of the packages are being studied and options considered.
+rkt packaging is a strong contender http://aster.is/blog/2016/02/26/setting-up-rkt/
 
-Because we are using the hammer tool to build these, when hammer supports `.deb` packages,
-ubuntu/debian support will come much more easily.
+Previous consideration: the packages would be defined by a hammer spec,and uploaded to bintray. Anything that is as simple as 'copy this file here' or 'run this command' could be ported to these packages. Then, the ansible roles can
+be updated to simple package install commands. Because we are using the hammer tool to build these, when hammer supports `.deb` packages, ubuntu/debian support will come much more easily.
 
 Logic that relies upon Jinja2 templates could be ported to Consul templates,
 and those could be ported to packages.
@@ -36,6 +34,7 @@ the distributive-{component} packages.
 - common: [**mantl-common**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-common)
 - lvm: [**mantl-lvm**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-lvm)
 - collectd: [**mantl-collectd**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-collectd) *PR #36*
+            Issue: suggested that collectd role be moved to common role:https://github.com/CiscoCloud/mantl/issues/480
 - logrotate: *This one should be split up and managed by each
               package*
 - docker: [**mantl-docker**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-docker)
@@ -44,7 +43,7 @@ the distributive-{component} packages.
 - consul: [**mantl-consul**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-consul): Question:
           could this be in **mantl-common**?
 - consul-template: *this may be combined with mantl-consul*
-- dnsmasq: [**mantl-dnsmasq**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-dnsmasq) *already merged with asteris-lc/mantl-packaging/mantl/mantl-dns*
+- dnsmasq: [**mantl-dnsmasq**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-dnsmasq) *merged with https://github.com/asteris-llc/mantl-packaging/tree/master/mantl/mantl-dns*
 - etcd: [**mantl-etcd**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-etcd)
 
 *Roles for workers*
@@ -59,7 +58,7 @@ the distributive-{component} packages.
 - mantlui: [**mantl-mantlui**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-mantlui)
 
 *Roles for edges*
-- traefik: [**mantl-traefik**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-traefik) *This role should be installed with yum in common and cloud_init. See https://github.com/CiscoCloud/mantl/issues/933*
+- traefik: [**mantl-traefik**](https://github.com/asteris-llc/mantl-packaging/wiki/mantl-traefik) *This role should be installed with yum in common and cloud_init. See https://github.com/CiscoCloud/mantl/issues/933* *merged with https://github.com/asteris-llc/mantl-packaging/tree/master/packages/traefik*
 
 ### cloud_init user_data.
 ```yaml
